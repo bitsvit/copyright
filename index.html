@@ -1,0 +1,1041 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Інтерактивна вправа: Безпека в Інтернеті. Авторське право. Академічна доброчесність</title>
+    <!-- Підключення сучасного шрифту Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Внутрішній CSS для автономної роботи на GitHub Pages -->
+    <style>
+        :root {
+            --primary: #4f46e5;
+            --primary-hover: #4338ca;
+            --primary-light: #eef2ff;
+            --secondary: #0ea5e9;
+            --success: #10b981;
+            --success-bg: #d1fae5;
+            --danger: #ef4444;
+            --danger-bg: #fee2e2;
+            --warning: #f59e0b;
+            --warning-bg: #fef3c7;
+            --bg-main: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #0f172a;
+            --text-muted: #475569;
+            --border-color: #e2e8f0;
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+            --radius-md: 12px;
+            --radius-lg: 16px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 1rem;
+        }
+
+        /* Контейнер застосунку */
+        .app-container {
+            width: 100%;
+            max-width: 860px;
+            margin: 1rem auto;
+            background: var(--card-bg);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-lg);
+            border: 1px solid var(--border-color);
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        /* Шапка з прогресом */
+        .app-header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            padding: 1.75rem 2rem;
+            position: relative;
+        }
+
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .badge-topic {
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(4px);
+            padding: 0.35rem 0.85rem;
+            border-radius: 9999px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 0.02em;
+        }
+
+        .score-pill {
+            background: rgba(15, 23, 42, 0.25);
+            padding: 0.35rem 0.9rem;
+            border-radius: 9999px;
+            font-size: 0.9rem;
+            font-weight: 700;
+        }
+
+        .app-title {
+            font-size: 1.5rem;
+            font-weight: 800;
+            line-height: 1.3;
+        }
+
+        /* Прогрес-бар */
+        .progress-wrapper {
+            margin-top: 1.25rem;
+            background: rgba(255, 255, 255, 0.25);
+            height: 8px;
+            border-radius: 9999px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: #ffffff;
+            width: 0%;
+            border-radius: 9999px;
+            transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* Основна робоча зона */
+        .app-body {
+            padding: 2rem;
+        }
+
+        /* Стартовий екран */
+        .welcome-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.25rem;
+            margin: 1.75rem 0;
+        }
+
+        .topic-card {
+            background: var(--bg-main);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 1.25rem;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .topic-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .topic-icon {
+            font-size: 2rem;
+            margin-bottom: 0.75rem;
+            display: inline-block;
+        }
+
+        .topic-card h3 {
+            font-size: 1.05rem;
+            font-weight: 700;
+            margin-bottom: 0.4rem;
+            color: var(--text-main);
+        }
+
+        .topic-card p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        /* Екран завдань */
+        .question-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        .category-tag {
+            color: var(--primary);
+            background: var(--primary-light);
+            padding: 0.25rem 0.75rem;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            font-weight: 700;
+        }
+
+        .question-text {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            color: var(--text-main);
+        }
+
+        /* Варіанти відповідей (Квіз / Кейси) */
+        .options-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.85rem;
+        }
+
+        .option-btn {
+            width: 100%;
+            text-align: left;
+            background: var(--card-bg);
+            border: 2px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 1rem 1.25rem;
+            font-size: 1rem;
+            font-family: inherit;
+            color: var(--text-main);
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.85rem;
+            min-height: 54px;
+        }
+
+        .option-btn:hover:not(:disabled) {
+            border-color: var(--primary);
+            background: var(--primary-light);
+        }
+
+        .option-btn:disabled {
+            cursor: default;
+        }
+
+        .option-letter {
+            width: 30px;
+            height: 30px;
+            border-radius: 8px;
+            background: var(--bg-main);
+            border: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.9rem;
+            flex-shrink: 0;
+        }
+
+        .option-btn.correct {
+            border-color: var(--success);
+            background: var(--success-bg);
+            color: #065f46;
+        }
+
+        .option-btn.correct .option-letter {
+            background: var(--success);
+            color: white;
+            border-color: var(--success);
+        }
+
+        .option-btn.wrong {
+            border-color: var(--danger);
+            background: var(--danger-bg);
+            color: #991b1b;
+        }
+
+        .option-btn.wrong .option-letter {
+            background: var(--danger);
+            color: white;
+            border-color: var(--danger);
+        }
+
+        /* Інтерактивне сортування / розподіл по категоріях */
+        .sorting-instruction {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            margin-bottom: 1.25rem;
+            background: var(--bg-main);
+            padding: 0.85rem 1rem;
+            border-radius: var(--radius-md);
+            border-left: 4px solid var(--primary);
+        }
+
+        .sorting-items {
+            display: flex;
+            flex-direction: column;
+            gap: 0.9rem;
+        }
+
+        .sort-row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            background: var(--bg-main);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            transition: border-color 0.2s;
+        }
+
+        .sort-row.row-correct {
+            border-color: var(--success);
+            background: var(--success-bg);
+        }
+
+        .sort-row.row-wrong {
+            border-color: var(--danger);
+            background: var(--danger-bg);
+        }
+
+        .sort-statement {
+            font-weight: 500;
+            font-size: 0.98rem;
+            flex: 1 1 300px;
+        }
+
+        .sort-controls {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .pill-choice {
+            padding: 0.55rem 0.95rem;
+            border-radius: 8px;
+            border: 1.5px solid var(--border-color);
+            background: white;
+            font-family: inherit;
+            font-size: 0.88rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .pill-choice:hover:not(:disabled) {
+            border-color: var(--primary);
+        }
+
+        .pill-choice.selected {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        /* Блок пояснення (Feedback) */
+        .feedback-box {
+            margin-top: 1.5rem;
+            padding: 1.15rem 1.25rem;
+            border-radius: var(--radius-md);
+            font-size: 0.95rem;
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .feedback-box.visible {
+            display: block;
+        }
+
+        .feedback-box.success {
+            background: var(--success-bg);
+            border: 1px solid #6ee7b7;
+            color: #064e3b;
+        }
+
+        .feedback-box.error {
+            background: var(--danger-bg);
+            border: 1px solid #fca5a5;
+            color: #7f1d1d;
+        }
+
+        .feedback-title {
+            font-weight: 700;
+            margin-bottom: 0.3rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        /* Кнопки навігації */
+        .actions-bar {
+            margin-top: 1.75rem;
+            display: flex;
+            justify-content: flex-end;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 0.85rem 1.65rem;
+            border-radius: var(--radius-md);
+            font-family: inherit;
+            font-size: 1rem;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            min-height: 48px;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .btn-primary:hover:not(:disabled) {
+            background: var(--primary-hover);
+            transform: translateY(-1px);
+        }
+
+        .btn-primary:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .btn-outline {
+            background: white;
+            color: var(--text-main);
+            border: 2px solid var(--border-color);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        /* Екран результатів */
+        .results-header {
+            text-align: center;
+            padding: 1rem 0 1.5rem;
+        }
+
+        .score-circle {
+            width: 130px;
+            height: 130px;
+            border-radius: 50%;
+            background: var(--primary-light);
+            border: 6px solid var(--primary);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.25rem;
+        }
+
+        .score-number {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--primary);
+            line-height: 1.1;
+        }
+
+        .score-label {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--text-muted);
+        }
+
+        .breakdown-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+
+        .stat-card {
+            background: var(--bg-main);
+            padding: 1.15rem;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border-color);
+        }
+
+        .stat-card h4 {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-bottom: 0.4rem;
+        }
+
+        .stat-val {
+            font-size: 1.35rem;
+            font-weight: 800;
+            color: var(--text-main);
+        }
+
+        .footer-note {
+            margin-top: auto;
+            padding: 1.25rem;
+            text-align: center;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Адаптація для мобільних пристроїв */
+        @media (max-width: 600px) {
+            body {
+                padding: 0.5rem;
+            }
+            .app-header {
+                padding: 1.25rem;
+            }
+            .app-body {
+                padding: 1.25rem;
+            }
+            .app-title {
+                font-size: 1.25rem;
+            }
+            .question-text {
+                font-size: 1.1rem;
+            }
+            .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<main class="app-container" id="app">
+    <!-- Шапка застосунку -->
+    <header class="app-header">
+        <div class="header-top">
+            <span class="badge-topic">Інформатика та цифрова грамотність</span>
+            <span class="score-pill" id="header-score">Бали: 0 / 12</span>
+        </div>
+        <h1 class="app-title">Безпека в Інтернеті. Авторське право та академічна доброчесність</h1>
+        <div class="progress-wrapper" aria-label="Прогрес виконання вправи">
+            <div class="progress-fill" id="progress-bar"></div>
+        </div>
+    </header>
+
+    <!-- Контейнер для динамічного вмісту -->
+    <section class="app-body" id="screen-container">
+        <!-- Початковий екран завантажується через JS -->
+    </section>
+</main>
+
+<footer class="footer-note">
+    Інтерактивний освітній тренажер • Готово до публікації на GitHub Pages
+</footer>
+
+<script>
+    /**
+     * База завдань інтерактивної вправи.
+     * Включає три ключові модулі:
+     * 1. Безпечне користування Інтернетом
+     * 2. Авторське право та ліцензії Creative Commons
+     * 3. Академічна доброчесність
+     */
+    const EXERCISE_DATA = [
+        {
+            type: 'choice',
+            topic: 'Безпека в Інтернеті',
+            question: 'Ви отримали повідомлення в месенджері від нібито служби підтримки банку з проханням терміново перейти за посиланням та ввести CVV-код картки для «розблокування рахунку». Як називається ця загроза?',
+            options: [
+                'Фішинг (Phishing)',
+                'DDoS-атака',
+                'Кібербулінг',
+                'Дефрагментація'
+            ],
+            correctIndex: 0,
+            explanation: 'Фішинг — це вид інтернет-шахрайства, метою якого є виманювання конфіденційних даних користувачів (паролів, номерів карток, PIN-кодів) за допомогою підроблених сайтів або повідомлень.'
+        },
+        {
+            type: 'choice',
+            topic: 'Безпека в Інтернеті',
+            question: 'Який із наведених способів захисту облікового запису є найнадійнішим у поєднанні зі складним унікальним паролем?',
+            options: [
+                'Збереження пароля у текстовому файлі на робочому столі',
+                'Використання одного пароля для всіх сайтів, щоб не забути',
+                'Увімкнення двофакторної автентифікації (2FA)',
+                'Приховування електронної пошти від друзів'
+            ],
+            correctIndex: 2,
+            explanation: 'Двофакторна автентифікація (2FA) додає другий рівень захисту: навіть якщо зловмисник дізнається ваш пароль, він не зможе увійти без одноразового коду з вашого телефону або ключа безпеки.'
+        },
+        {
+            type: 'sorting',
+            topic: 'Безпека в Інтернеті',
+            question: 'Розподіліть дії користувача в мережі на безпечні та небезпечні:',
+            instruction: 'Оберіть відповідну категорію для кожного твердження, а потім натисніть «Перевірити відповідь».',
+            categories: ['Безпечна дія', 'Небезпечна дія'],
+            items: [
+                { text: 'Перевірка наявності протоколу HTTPS перед введенням пароля на сайті', correctCat: 0 },
+                { text: 'Публікація фото квитка на літак із видимим штрих-кодом у соцмережах', correctCat: 1 },
+                { text: 'Використання ліцензійного програмного забезпечення та регулярне оновлення ОС', correctCat: 0 },
+                { text: 'Вхід в онлайн-банкінг через відкритий публічний Wi-Fi без VPN', correctCat: 1 }
+            ],
+            explanation: 'HTTPS шифрує трафік, а оновлення закривають вразливості системи. Натомість штрих-коди на квитках містять персональні дані, а публічний Wi-Fi може перехоплюватися зловмисниками.'
+        },
+        {
+            type: 'choice',
+            topic: 'Авторське право',
+            question: 'З якого моменту виникає авторське право на створений вами комп’ютерний малюнок, вірш або програмний код?',
+            options: [
+                'Лише після офіційної державної реєстрації та отримання свідоцтва',
+                'Автоматично з моменту створення твору в об’єктивній формі',
+                'Після публікації твору в соціальних мережах або на GitHub',
+                'Тільки після досягнення автором 18 років'
+            ],
+            correctIndex: 1,
+            explanation: 'Згідно із законодавством України та Бернською конвенцією, авторське право виникає автоматично за фактом створення твору і не потребує обов’язкової реєстрації.'
+        },
+        {
+            type: 'choice',
+            topic: 'Авторське право',
+            question: 'Ви знайшли в Інтернеті фотографію з ліцензією Creative Commons CC BY-NC. Що це означає для вашого шкільного проєкту?',
+            options: [
+                'Фотографію заборонено використовувати за будь-яких умов',
+                'Можна вільно використовувати в некомерційних цілях із обов’язковим зазначенням імені автора',
+                'Можна продавати футболки з цим фото без згадки автора',
+                'Фото можна використовувати лише протягом 24 годин'
+            ],
+            correctIndex: 1,
+            explanation: 'Позначка BY (Attribution) вимагає вказати автора, а NC (Non-Commercial) дозволяє використання виключно в некомерційних (зокрема навчальних) цілях.'
+        },
+        {
+            type: 'sorting',
+            topic: 'Авторське право',
+            question: 'Визначте, які об’єкти охороняються авторським правом, а які — ні:',
+            instruction: 'Класифікуйте кожен об’єкт відповідно до Закону України «Про авторське право і суміжні права».',
+            categories: ['Охороняється', 'Не охороняється'],
+            items: [
+                { text: 'Комп’ютерна програма та її вихідний код', correctCat: 0 },
+                { text: 'Державні символи України (Прапор, Герб, Гімн)', correctCat: 1 },
+                { text: 'Музичний твір та відеоролик блогера', correctCat: 0 },
+                { text: 'Розклад руху поїздів та повідомлення про новини дня', correctCat: 1 }
+            ],
+            explanation: 'Авторське право захищає оригінальні творчі результати (код, музику, тексти, відео), але не поширюється на державні символи, офіційні документи та суху фактичну інформацію (розклади, новини).'
+        },
+        {
+            type: 'choice',
+            topic: 'Академічна доброчесність',
+            question: 'Учень скопіював кілька абзаців із наукової статті в Інтернеті, вставив їх у свій реферат і не вказав джерело, видавши текст за власні думки. Яке це порушення академічної доброчесності?',
+            options: [
+                'Самоплагіат',
+                'Академічний плагіат',
+                'Хабарництво',
+                'Необ’єктивне оцінювання'
+            ],
+            correctIndex: 1,
+            explanation: 'Академічний плагіат — це оприлюднення (частково або повністю) наукових чи творчих результатів, отриманих іншими особами, як результатів власного дослідження без посилання на джерело.'
+        },
+        {
+            type: 'choice',
+            topic: 'Академічна доброчесність',
+            question: 'Під час виконання лабораторної роботи учень вигадав неіснуючі результати експерименту, оскільки не встиг провести реальні вимірювання. Як називається таке порушення?',
+            options: [
+                'Фабрикація',
+                'Списування',
+                'Обман',
+                'Компіляція'
+            ],
+            correctIndex: 0,
+            explanation: 'Фабрикація — це вигадування даних чи фактів, що використовуються в освітньому процесі або наукових дослідженнях (на відміну від фальсифікації, коли реальні дані навмисно змінюють).'
+        },
+        {
+            type: 'sorting',
+            topic: 'Академічна доброчесність',
+            question: 'Оцініть поведінку учнів під час навчання з погляду академічної доброчесності:',
+            instruction: 'Розподіліть ситуації на дотримання та порушення правил доброчесності.',
+            categories: ['Дотримання правил', 'Порушення доброчесності'],
+            items: [
+                { text: 'Оформлення прямих цитат у лапках із зазначенням автора та посилання у списку джерел', correctCat: 0 },
+                { text: 'Здача однієї й тієї самої власної роботи з різних предметів без погодження з учителями', correctCat: 1 },
+                { text: 'Використання генеративного ШІ як помічника для пояснення теми, але написання есе самостійно', correctCat: 0 },
+                { text: 'Передача свого виконаного домашнього завдання однокласнику для копіювання', correctCat: 1 }
+            ],
+            explanation: 'Коректне цитування та самостійна робота відповідають принципам доброчесності. Натомість повторна здача власної роботи без дозволу (самоплагіат) і надання робіт для списування є порушеннями.'
+        }
+    ];
+
+    // Стан застосунку
+    let state = {
+        screen: 'welcome', // 'welcome' | 'quiz' | 'results'
+        currentIndex: 0,
+        score: 0,
+        maxScore: 0,
+        answered: false,
+        sortingSelections: {}, // для завдань типу 'sorting'
+        topicStats: {
+            'Безпека в Інтернеті': { earned: 0, total: 0 },
+            'Авторське право': { earned: 0, total: 0 },
+            'Академічна доброчесність': { earned: 0, total: 0 }
+        }
+    };
+
+    // Підрахунок максимальної кількості балів (1 бал за тест, по 1 балу за кожен пункт сортування)
+    function calculateMaxScore() {
+        let total = 0;
+        EXERCISE_DATA.forEach(q => {
+            if (q.type === 'choice') {
+                total += 1;
+            } else if (q.type === 'sorting') {
+                total += q.items.length;
+            }
+        });
+        return total;
+    }
+
+    state.maxScore = calculateMaxScore();
+
+    // Посилання на DOM-елементи
+    const screenContainer = document.getElementById('screen-container');
+    const progressBar = document.getElementById('progress-bar');
+    const headerScore = document.getElementById('header-score');
+
+    // Оновлення верхньої панелі
+    function updateHeader() {
+        headerScore.textContent = `Бали: ${state.score} / ${state.maxScore}`;
+        if (state.screen === 'welcome') {
+            progressBar.style.width = '0%';
+        } else if (state.screen === 'quiz') {
+            const percent = Math.round(((state.currentIndex) / EXERCISE_DATA.length) * 100);
+            progressBar.style.width = `${percent}%`;
+        } else {
+            progressBar.style.width = '100%';
+        }
+    }
+
+    // Рендеринг стартового екрану
+    function renderWelcome() {
+        updateHeader();
+        screenContainer.innerHTML = `
+            <div style="animation: fadeIn 0.35s ease;">
+                <h2 style="font-size: 1.35rem; font-weight: 700; margin-bottom: 0.6rem;">
+                    Перевірте свої знання цифрової етики та безпеки!
+                </h2>
+                <p style="color: var(--text-muted); font-size: 1rem;">
+                    Ця інтерактивна вправа складається з <strong>${EXERCISE_DATA.length} завдань</strong> (ситуаційні кейси та інтерактивна класифікація) і допоможе закріпити три ключові теми сучасної інформаційної культури.
+                </p>
+
+                <div class="welcome-grid">
+                    <div class="topic-card">
+                        <span class="topic-icon" aria-hidden="true">🛡️</span>
+                        <h3>Безпека в Інтернеті</h3>
+                        <p>Захист персональних даних, розпізнавання фішингу та надійна автентифікація.</p>
+                    </div>
+                    <div class="topic-card">
+                        <span class="topic-icon" aria-hidden="true">©️</span>
+                        <h3>Авторське право</h3>
+                        <p>Захист інтелектуальної власності, об’єкти права та ліцензії Creative Commons.</p>
+                    </div>
+                    <div class="topic-card">
+                        <span class="topic-icon" aria-hidden="true">🎓</span>
+                        <h3>Академічна доброчесність</h3>
+                        <p>Чесність у навчанні, правила цитування, запобігання плагіату та фабрикації.</p>
+                    </div>
+                </div>
+
+                <div class="actions-bar" style="justify-content: center; margin-top: 2rem;">
+                    <button class="btn btn-primary" onclick="startExercise()" style="padding: 1rem 2.5rem; font-size: 1.05rem;">
+                        Розпочати вправу →
+                    </button>
+                </div>
+            </div>
+        `;
+    }
+
+    // Початок або перезапуск вправи
+    function startExercise() {
+        state = {
+            screen: 'quiz',
+            currentIndex: 0,
+            score: 0,
+            maxScore: calculateMaxScore(),
+            answered: false,
+            sortingSelections: {},
+            topicStats: {
+                'Безпека в Інтернеті': { earned: 0, total: 0 },
+                'Авторське право': { earned: 0, total: 0 },
+                'Академічна доброчесність': { earned: 0, total: 0 }
+            }
+        };
+
+        // Ініціалізуємо загальну кількість можливих балів по кожній темі
+        EXERCISE_DATA.forEach(q => {
+            const pts = q.type === 'choice' ? 1 : q.items.length;
+            state.topicStats[q.topic].total += pts;
+        });
+
+        renderQuestion();
+    }
+
+    // Рендеринг поточного завдання
+    function renderQuestion() {
+        updateHeader();
+        const q = EXERCISE_DATA[state.currentIndex];
+        state.answered = false;
+        state.sortingSelections = {};
+
+        let contentHTML = `
+            <div style="animation: fadeIn 0.3s ease;">
+                <div class="question-meta">
+                    <span class="category-tag">${q.topic}</span>
+                    <span>Завдання ${state.currentIndex + 1} з ${EXERCISE_DATA.length}</span>
+                </div>
+                <h2 class="question-text">${q.question}</h2>
+        `;
+
+        if (q.type === 'choice') {
+            const letters = ['А', 'Б', 'В', 'Г'];
+            contentHTML += `<div class="options-list" id="options-container">`;
+            q.options.forEach((opt, idx) => {
+                contentHTML += `
+                    <button class="option-btn" data-index="${idx}" onclick="handleChoiceSelect(${idx})">
+                        <span class="option-letter">${letters[idx]}</span>
+                        <span>${opt}</span>
+                    </button>
+                `;
+            });
+            contentHTML += `</div>`;
+        } else if (q.type === 'sorting') {
+            contentHTML += `
+                <div class="sorting-instruction">${q.instruction}</div>
+                <div class="sorting-items" id="sorting-container">
+            `;
+            q.items.forEach((item, itemIdx) => {
+                contentHTML += `
+                    <div class="sort-row" id="sort-row-${itemIdx}">
+                        <div class="sort-statement">${item.text}</div>
+                        <div class="sort-controls">
+                            ${q.categories.map((catName, catIdx) => `
+                                <button type="button" 
+                                        class="pill-choice" 
+                                        data-item="${itemIdx}" 
+                                        data-cat="${catIdx}"
+                                        onclick="handleSortPill(${itemIdx}, ${catIdx})">
+                                    ${catName}
+                                </button>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+            });
+            contentHTML += `</div>`;
+        }
+
+        // Блок пояснення та кнопки дій
+        contentHTML += `
+                <div class="feedback-box" id="feedback-box">
+                    <div class="feedback-title" id="feedback-title"></div>
+                    <div id="feedback-text"></div>
+                </div>
+
+                <div class="actions-bar">
+                    ${q.type === 'sorting' ? `
+                        <button class="btn btn-primary" id="check-sort-btn" onclick="checkSortingAnswer()" disabled>
+                            Перевірити відповідь
+                        </button>
+                    ` : ''}
+                    <button class="btn btn-primary" id="next-btn" onclick="nextQuestion()" style="display: none;">
+                        ${state.currentIndex < EXERCISE_DATA.length - 1 ? 'Наступне завдання →' : 'Завершити та переглянути результат'}
+                    </button>
+                </div>
+            </div>
+        `;
+
+        screenContainer.innerHTML = contentHTML;
+    }
+
+    // Обробка вибору в тестовому завданні
+    function handleChoiceSelect(selectedIndex) {
+        if (state.answered) return;
+        state.answered = true;
+
+        const q = EXERCISE_DATA[state.currentIndex];
+        const buttons = document.querySelectorAll('.option-btn');
+        const isCorrect = selectedIndex === q.correctIndex;
+
+        buttons.forEach((btn, idx) => {
+            btn.disabled = true;
+            if (idx === q.correctIndex) {
+                btn.classList.add('correct');
+            } else if (idx === selectedIndex && !isCorrect) {
+                btn.classList.add('wrong');
+            }
+        });
+
+        if (isCorrect) {
+            state.score += 1;
+            state.topicStats[q.topic].earned += 1;
+            showFeedback(true, 'Чудово! Відповідь правильна (+1 бал)', q.explanation);
+        } else {
+            showFeedback(false, 'Не зовсім так. Зверніть увагу на пояснення:', q.explanation);
+        }
+
+        updateHeader();
+        document.getElementById('next-btn').style.display = 'inline-flex';
+    }
+
+    // Обробка вибору категорії в завданні на сортування
+    function handleSortPill(itemIdx, catIdx) {
+        if (state.answered) return;
+        state.sortingSelections[itemIdx] = catIdx;
+
+        // Оновлюємо активний стан кнопок у цьому рядку
+        const rowButtons = document.querySelectorAll(`.pill-choice[data-item="${itemIdx}"]`);
+        rowButtons.forEach(btn => {
+            if (parseInt(btn.dataset.cat) === catIdx) {
+                btn.classList.add('selected');
+            } else {
+                btn.classList.remove('selected');
+            }
+        });
+
+        // Активуємо кнопку перевірки, коли обрано категорію для всіх тверджень
+        const q = EXERCISE_DATA[state.currentIndex];
+        const allSelected = Object.keys(state.sortingSelections).length === q.items.length;
+        const checkBtn = document.getElementById('check-sort-btn');
+        if (checkBtn) {
+            checkBtn.disabled = !allSelected;
+        }
+    }
+
+    // Перевірка завдання на сортування
+    function checkSortingAnswer() {
+        if (state.answered) return;
+        state.answered = true;
+
+        const q = EXERCISE_DATA[state.currentIndex];
+        let earnedInQuestion = 0;
+
+        q.items.forEach((item, itemIdx) => {
+            const userCat = state.sortingSelections[itemIdx];
+            const rowEl = document.getElementById(`sort-row-${itemIdx}`);
+            const rowButtons = document.querySelectorAll(`.pill-choice[data-item="${itemIdx}"]`);
+
+            rowButtons.forEach(btn => btn.disabled = true);
+
+            if (userCat === item.correctCat) {
+                earnedInQuestion += 1;
+                rowEl.classList.add('row-correct');
+            } else {
+                rowEl.classList.add('row-wrong');
+            }
+        });
+
+        state.score += earnedInQuestion;
+        state.topicStats[q.topic].earned += earnedInQuestion;
+
+        const isFullSuccess = earnedInQuestion === q.items.length;
+        const titleMsg = isFullSuccess
+            ? `Бездоганно! Усі ${earnedInQuestion} з ${q.items.length} розподілено правильно (+${earnedInQuestion} балів)`
+            : `Правильно визначено ${earnedInQuestion} з ${q.items.length} (+${earnedInQuestion} балів)`;
+
+        showFeedback(isFullSuccess, titleMsg, q.explanation);
+        updateHeader();
+
+        document.getElementById('check-sort-btn').style.display = 'none';
+        document.getElementById('next-btn').style.display = 'inline-flex';
+    }
+
+    // Відображення пояснення
+    function showFeedback(isSuccess, title, text) {
+        const box = document.getElementById('feedback-box');
+        const titleEl = document.getElementById('feedback-title');
+        const textEl = document.getElementById('feedback-text');
+
+        box.className = `feedback-box visible ${isSuccess ? 'success' : 'error'}`;
+        titleEl.innerHTML = `${isSuccess ? '✅' : '💡'} ${title}`;
+        textEl.textContent = text;
+    }
+
+    // Перехід до наступного завдання або фіналу
+    function nextQuestion() {
+        if (state.currentIndex < EXERCISE_DATA.length - 1) {
+            state.currentIndex += 1;
+            renderQuestion();
+        } else {
+            state.screen = 'results';
+            renderResults();
+        }
+    }
+
+    // Рендеринг фінального екрану результатів
+    function renderResults() {
+        updateHeader();
+        const percentage = Math.round((state.score / state.maxScore) * 100);
+        
+        let verdictTitle = '';
+        let verdictDesc = '';
+
+        if (percentage >= 90) {
+            verdictTitle = 'Відмінний результат! Ви — експерт цифрової культури 🏆';
+            verdictDesc = 'Ви чудово орієнтуєтеся в правилах кібербезпеки, поважаєте інтелектуальну власність та дотримуєтеся принципів академічної доброчесності.';
+        } else if (percentage >= 70) {
+            verdictTitle = 'Гарний рівень знань! 👏';
+            verdictDesc = 'Ви добре засвоїли основні правила, але варто звернути увагу на окремі нюанси в темах, де були допущені помилки.';
+        } else {
+            verdictTitle = 'Варто повторити матеріал 📚';
+            verdictDesc = 'Рекомендуємо ще раз переглянути правила безпечної поведінки в мережі, ліцензії Creative Commons та види порушень академічної доброчесності, а потім спробувати ще раз.';
+        }
+
+        const statsCardsHTML = Object.entries(state.topicStats).map(([topicName, data]) => {
+            const topicPct = Math.round((data.earned / data.total) * 100);
+            return `
+                <div class="stat-card">
+                    <h4>${topicName}</h4>
+                    <div class="stat-val">${data.earned} / ${data.total} <span style="font-size: 0.9rem; font-weight: 500; color: var(--text-muted);">(${topicPct}%)</span></div>
+                </div>
+            `;
+        }).join('');
+
+        screenContainer.innerHTML = `
+            <div style="animation: fadeIn 0.4s ease;">
+                <div class="results-header">
+                    <div class="score-circle">
+                        <span class="score-number">${percentage}%</span>
+                        <span class="score-label">${state.score} з ${state.maxScore} балів</span>
+                    </div>
+                    <h2 style="font-size: 1.4rem; font-weight: 800; margin-bottom: 0.5rem;">${verdictTitle}</h2>
+                    <p style="color: var(--text-muted); max-width: 600px; margin: 0 auto;">${verdictDesc}</p>
+                </div>
+
+                <h3 style="font-size: 1rem; font-weight: 700; margin-top: 1rem;">Деталізація за темами:</h3>
+                <div class="breakdown-grid">
+                    ${statsCardsHTML}
+                </div>
+
+                <div class="actions-bar" style="justify-content: center; margin-top: 2rem;">
+                    <button class="btn btn-primary" onclick="startExercise()">
+                        ↻ Пройти вправу ще раз
+                    </button>
+                </div>
+            </div>
+        `;
+    }
+
+    // Ініціалізація при завантаженні сторінки
+    window.addEventListener('DOMContentLoaded', renderWelcome);
+</script>
+
+</body>
+</html>
